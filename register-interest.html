@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>خلّيك ويّا محارف — محارف</title>
+  <meta name="description" content="سجّل اهتمامك حتى نخبرك بورش محارف وفعالياتها القادمة.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="محارف">
+  <meta property="og:title" content="خلّيك ويّا محارف">
+  <meta property="og:description" content="سجّل اهتمامك حتى نخبرك بورش محارف وفعالياتها القادمة.">
+  <meta property="og:url" content="https://maharef.org/register-interest">
+  <meta property="og:locale" content="ar_IQ">
+  <link rel="canonical" href="https://maharef.org/register-interest">
+  <link rel="preload" href="assets/fonts/PPNeueMontrealArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPNeueMontrealArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { min-height: 100vh; min-height: 100svh; }
+    .ri-wrap {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      max-width: 26rem;
+      margin: 0 auto;
+      padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+    }
+    .ri-logo { display: inline-block; margin-bottom: 2rem; align-self: flex-start; }
+    .ri-logo img { height: 3.25rem; width: auto; filter: invert(1); }
+    .ri-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 9vw, 2.5rem);
+      line-height: var(--leading-tight);
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      text-wrap: balance;
+    }
+    .ri-intro {
+      font-size: var(--text-lg);
+      line-height: var(--leading-snug);
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      text-wrap: pretty;
+    }
+    .ri-form { display: flex; flex-direction: column; gap: 1rem; }
+    .ri-field { display: flex; flex-direction: column; gap: 0.5rem; }
+    .ri-label { font-size: var(--text-sm); color: var(--text-secondary); }
+    .ri-input {
+      width: 100%;
+      height: 3.5rem;
+      padding: 0 1.125rem;
+      font-size: 1.0625rem; /* 17px: stops iOS zooming into the field */
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 200ms ease, background 200ms ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .ri-input::placeholder { color: var(--text-muted); }
+    .ri-input:focus { border-color: var(--text-primary); background: rgba(255,255,255,0.08); }
+    .ri-input[aria-invalid="true"] { border-color: #ff8a80; }
+    .ri-input[type="email"] { direction: ltr; text-align: right; }
+    .ri-input[type="email"]:not(:placeholder-shown) { text-align: left; }
+    .ri-error { font-size: var(--text-sm); color: #ff8a80; min-height: 0; }
+    .ri-error:empty { display: none; }
+    .ri-button {
+      margin-top: 0.5rem;
+      width: 100%;
+      height: 3.5rem;
+      background: #FFFFFF;
+      color: #000000;
+      border: none;
+      border-radius: 9999px;
+      font-size: var(--text-lg);
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 200ms ease;
+    }
+    .ri-button:hover { opacity: 0.85; }
+    .ri-button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+    .ri-button[disabled] { opacity: 0.6; cursor: wait; }
+    .ri-alert {
+      font-size: var(--text-base);
+      line-height: var(--leading-snug);
+      color: #ffb4ab;
+      background: rgba(255,138,128,0.10);
+      border: 1px solid rgba(255,138,128,0.35);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+    }
+    .ri-alert[hidden] { display: none; }
+    .ri-note { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--text-muted); }
+    .ri-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .ri-thanks[hidden], .ri-start[hidden] { display: none; }
+    .ri-thanks h1:focus { outline: none; }
+    .ri-home { margin-top: 2rem; align-self: flex-start; }
+  </style>
+</head>
+<body>
+<main class="ri-wrap">
+  <a href="/" class="ri-logo" aria-label="محارف — الصفحة الرئيسية">
+    <img src="assets/images/logo.png" alt="محارف" width="2000" height="2000">
+  </a>
+
+  <section class="ri-start" id="ri-start">
+    <h1 class="ri-title">خلّيك ويّا محارف</h1>
+    <p class="ri-intro">سجّل اهتمامك حتى نخبرك بورش محارف وفعالياتها القادمة.</p>
+
+    <form class="ri-form" id="ri-form" novalidate>
+      <div class="ri-field">
+        <label class="ri-label" for="ri-name">الاسم</label>
+        <input class="ri-input" id="ri-name" name="name" type="text" autocomplete="name" required maxlength="200" aria-describedby="ri-name-err">
+        <p class="ri-error" id="ri-name-err" aria-live="polite"></p>
+      </div>
+      <div class="ri-field">
+        <label class="ri-label" for="ri-email">البريد الإلكتروني</label>
+        <input class="ri-input" id="ri-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="name@example.com" aria-describedby="ri-email-err">
+        <p class="ri-error" id="ri-email-err" aria-live="polite"></p>
+      </div>
+      <!-- Spam trap: hidden from people, bots tend to fill it -->
+      <div class="ri-hp" aria-hidden="true">
+        <label for="ri-website">اترك هذا الحقل فارغاً</label>
+        <input id="ri-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="ri-alert" id="ri-alert" role="alert" hidden>تعذّر حفظ تسجيلك. تأكد من الاتصال وحاول مرة ثانية.</p>
+
+      <button class="ri-button" id="ri-submit" type="submit">سجّل اهتمامك</button>
+      <p class="ri-note">نستخدم بريدك لإخبارك بورش محارف وفعالياتها.</p>
+    </form>
+  </section>
+
+  <section class="ri-thanks" id="ri-thanks" hidden aria-live="polite">
+    <h1 class="ri-title" tabindex="-1">شكراً لتسجيل اهتمامك</h1>
+    <p class="ri-intro">راح نخبرك بالورش والفعاليات القادمة على بريدك الإلكتروني.</p>
+    <a href="/" class="btn-outline-sm ri-home">تعرّف على محارف</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Google Apps Script web app URL (saves to the private Google Sheet).
+  var ENDPOINT = '';
+
+  var form = document.getElementById('ri-form');
+  var nameEl = document.getElementById('ri-name');
+  var emailEl = document.getElementById('ri-email');
+  var hpEl = document.getElementById('ri-website');
+  var nameErr = document.getElementById('ri-name-err');
+  var emailErr = document.getElementById('ri-email-err');
+  var alertEl = document.getElementById('ri-alert');
+  var btn = document.getElementById('ri-submit');
+  var BTN_TEXT = btn.textContent;
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+
+  function setError(input, out, msg) {
+    out.textContent = msg || '';
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  function validate() {
+    var ok = true;
+    var name = nameEl.value.trim();
+    var email = emailEl.value.trim();
+    if (!name) { setError(nameEl, nameErr, 'اكتب اسمك.'); ok = false; }
+    else setError(nameEl, nameErr, '');
+    if (!email) { setError(emailEl, emailErr, 'اكتب بريدك الإلكتروني.'); ok = false; }
+    else if (!EMAIL_RE.test(email)) { setError(emailEl, emailErr, 'تأكد من البريد الإلكتروني، مثلاً name@example.com'); ok = false; }
+    else setError(emailEl, emailErr, '');
+    if (!ok) (nameErr.textContent ? nameEl : emailEl).focus();
+    return ok;
+  }
+
+  [nameEl, emailEl].forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid')) setError(el, el === nameEl ? nameErr : emailErr, '');
+      alertEl.hidden = true;
+    });
+  });
+
+  function showThanks() {
+    document.getElementById('ri-start').hidden = true;
+    var thanks = document.getElementById('ri-thanks');
+    thanks.hidden = false;
+    thanks.querySelector('h1').focus();
+    window.scrollTo(0, 0);
+  }
+
+  function fail() {
+    alertEl.hidden = false;
+    btn.disabled = false;
+    btn.textContent = BTN_TEXT;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    alertEl.hidden = true;
+    if (!validate()) return;
+    if (!ENDPOINT) { fail(); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الحفظ…';
+
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+
+    // text/plain body keeps this a "simple" request, so no CORS preflight is needed.
+    fetch(ENDPOINT, {
+      method: 'POST',
+      body: JSON.stringify({ name: nameEl.value.trim(), email: emailEl.value.trim(), website: hpEl.value }),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (res && res.ok) showThanks();
+        else if (res && res.error === 'invalid') {
+          btn.disabled = false; btn.textContent = BTN_TEXT;
+          setError(emailEl, emailErr, 'تأكد من البريد الإلكتروني، مثلاً name@example.com');
+          emailEl.focus();
+        }
+        else fail();
+      })
+      .catch(function () { if (timer) clearTimeout(timer); fail(); });
+  });
+})();
+</script>
+</body>
+</html>
